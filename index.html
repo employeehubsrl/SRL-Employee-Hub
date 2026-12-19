@@ -6,11 +6,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
 
   <title>Employee Self Service Portal</title>
 
-  <!-- PWA Install Tags -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#020617">
   <meta name="mobile-web-app-capable" content="yes">
@@ -21,148 +19,59 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      width: 100%; height: 100%; overflow: hidden;
       background-color: #020617;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-text-size-adjust: 100%;
       touch-action: pan-x pan-y;
       -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
+      -webkit-user-select: none; user-select: none;
     }
-    .portal-container {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      position: relative;
-      touch-action: pan-x pan-y;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-      touch-action: pan-x pan-y;
-    }
+    .portal-container { width: 100%; height: 100%; overflow: hidden; position: relative; touch-action: pan-x pan-y; }
+    iframe { width: 100%; height: 100%; border: none; display: block; touch-action: pan-x pan-y; }
 
-    /* Android / Desktop Install Banner */
     #installBanner {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #2563eb;
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 50px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      align-items: center;
-      gap: 12px;
-      z-index: 9999;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background-color: #2563eb; color: #ffffff; padding: 12px 18px; border-radius: 50px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); align-items: center; gap: 12px;
+      z-index: 9999; font-size: 14px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2);
       white-space: nowrap;
     }
     #installBtn {
-      background-color: #ffffff;
-      color: #1d4ed8;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      background-color: #ffffff; color: #1d4ed8; border: none; padding: 6px 14px;
+      border-radius: 20px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .closeBannerBtn {
-      background: none;
-      border: none;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 4px;
+      background: none; border: none; color: rgba(255, 255, 255, 0.85);
+      font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px;
     }
-
-    /* iOS Safari Add to Home Screen Tip */
     #iosInstallBanner {
-      display: none;
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 390px;
-      background-color: #0f172a;
-      color: #f8fafc;
-      padding: 12px 14px;
-      border-radius: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      z-index: 9999;
-      font-size: 13px;
-      line-height: 1.4;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 390px; background-color: #0f172a; color: #f8fafc;
+      padding: 12px 14px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18); z-index: 9999; font-size: 13px;
+      line-height: 1.4; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    /* Install Loading Overlay */
     #installLoadingOverlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 99999;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 99999;
+      align-items: center; justify-content: center; padding: 20px;
     }
     .install-loader-card {
-      width: 100%;
-      max-width: 300px;
-      background: #0f172a;
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      border-radius: 18px;
-      padding: 24px 20px;
-      text-align: center;
-      color: #f8fafc;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      width: 100%; max-width: 300px; background: #0f172a;
+      border: 1px solid rgba(96, 165, 250, 0.3); border-radius: 18px; padding: 24px 20px;
+      text-align: center; color: #f8fafc; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
     }
     .spinner {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 14px;
-      border: 4px solid rgba(255, 255, 255, 0.14);
-      border-top-color: #10b981;
-      border-right-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      width: 46px; height: 46px; margin: 0 auto 14px;
+      border: 4px solid rgba(255, 255, 255, 0.14); border-top-color: #10b981;
+      border-right-color: #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    #installStatusTitle {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    #installStatusSub {
-      font-size: 13px;
-      color: #94a3b8;
-      line-height: 1.4;
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #installStatusTitle { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    #installStatusSub { font-size: 13px; color: #94a3b8; line-height: 1.4; }
   </style>
 </head>
 <body>
@@ -173,24 +82,21 @@
       src="https://script.google.com/macros/s/AKfycbwVANFNKKQmtB7bVaA5rotDdjpjKH5lJsbHaOnS_FZfExlu64NdGulbpIvGSRbl9QLgbA/exec"
       title="Employee Self Service Portal"
       referrerpolicy="no-referrer"
-      sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-downloads allow-modals">
+      sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-downloads allow-modals">
     </iframe>
   </div>
 
-  <!-- Android / Desktop Install Prompt -->
   <div id="installBanner">
     <span>ESS Portal</span>
     <button type="button" id="installBtn">Install App</button>
     <button type="button" id="closeBanner" class="closeBannerBtn" aria-label="Close">&times;</button>
   </div>
 
-  <!-- iOS Safari Install Guide -->
   <div id="iosInstallBanner">
     <span>To install on iPhone/iPad: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</span>
     <button type="button" id="closeIosBanner" class="closeBannerBtn" aria-label="Close">&times;</button>
   </div>
 
-  <!-- Install Loading System Overlay -->
   <div id="installLoadingOverlay">
     <div class="install-loader-card">
       <div id="installSpinner" class="spinner"></div>
@@ -200,18 +106,13 @@
   </div>
 
   <script>
-    // 1. Register lightweight Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
 
-    // 2. Detect if already launched as an installed app
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true;
-
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     let deferredPrompt = null;
     let installFallbackTimer = null;
 
@@ -220,7 +121,6 @@
     const closeBanner = document.getElementById('closeBanner');
     const iosInstallBanner = document.getElementById('iosInstallBanner');
     const closeIosBanner = document.getElementById('closeIosBanner');
-
     const overlay = document.getElementById('installLoadingOverlay');
     const spinner = document.getElementById('installSpinner');
     const statusTitle = document.getElementById('installStatusTitle');
@@ -235,13 +135,9 @@
 
     function hideInstallOverlay() {
       overlay.style.display = 'none';
-      if (installFallbackTimer) {
-        clearTimeout(installFallbackTimer);
-        installFallbackTimer = null;
-      }
+      if (installFallbackTimer) { clearTimeout(installFallbackTimer); installFallbackTimer = null; }
     }
 
-    // 3. Chromium (Android Chrome / Edge / Desktop) Install Prompt
     window.addEventListener('beforeinstallprompt', (e) => {
       if (isStandalone) return;
       e.preventDefault();
@@ -252,49 +148,29 @@
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) return;
       installBanner.style.display = 'none';
-
       deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
       deferredPrompt = null;
-
       if (choice.outcome === 'accepted') {
-        showInstallOverlay(
-          'Installing App...',
-          'Please wait, adding icon to your Home Screen.',
-          true
-        );
-        installFallbackTimer = setTimeout(() => {
-          hideInstallOverlay();
-        }, 12000);
+        showInstallOverlay('Installing App...', 'Please wait, adding icon to your Home Screen.', true);
+        installFallbackTimer = setTimeout(hideInstallOverlay, 12000);
       }
     });
 
-    closeBanner.addEventListener('click', () => {
-      installBanner.style.display = 'none';
-    });
+    closeBanner.addEventListener('click', () => { installBanner.style.display = 'none'; });
 
     window.addEventListener('appinstalled', () => {
       installBanner.style.display = 'none';
       iosInstallBanner.style.display = 'none';
       deferredPrompt = null;
-
-      showInstallOverlay(
-        'App Installed Successfully!',
-        'You can now open it from your Home Screen.',
-        false
-      );
-      setTimeout(() => {
-        hideInstallOverlay();
-      }, 2500);
+      showInstallOverlay('App Installed Successfully!', 'You can now open it from your Home Screen.', false);
+      setTimeout(hideInstallOverlay, 2500);
     });
 
-    // 4. iOS Safari fallback
     const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     const isSafari = /Safari/i.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/i.test(navigator.userAgent);
     let iosDismissed = false;
-    try {
-      iosDismissed = sessionStorage.getItem('iosInstallDismissed') === '1';
-    } catch (e) {}
+    try { iosDismissed = sessionStorage.getItem('iosInstallDismissed') === '1'; } catch (e) {}
 
     if (isIos && isSafari && !isStandalone && !iosDismissed) {
       iosInstallBanner.style.display = 'flex';
@@ -302,28 +178,19 @@
 
     closeIosBanner.addEventListener('click', () => {
       iosInstallBanner.style.display = 'none';
-      try {
-        sessionStorage.setItem('iosInstallDismissed', '1');
-      } catch (e) {}
+      try { sessionStorage.setItem('iosInstallDismissed', '1'); } catch (e) {}
     });
 
-    // 5. Block pinch-zoom / magnifying glass & double-tap zoom on wrapper
     ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
       document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
     });
-
     document.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches.length > 1) {
-        e.preventDefault();
-      }
+      if (e.touches && e.touches.length > 1) e.preventDefault();
     }, { passive: false });
-
     let lastTouchEnd = 0;
     document.addEventListener('touchend', (e) => {
       const now = Date.now();
-      if (now - lastTouchEnd <= 300 && e.touches.length === 0) {
-        e.preventDefault();
-      }
+      if (now - lastTouchEnd <= 300 && e.touches.length === 0) e.preventDefault();
       lastTouchEnd = now;
     }, { passive: false });
   </script>
