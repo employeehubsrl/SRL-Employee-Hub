@@ -7,11 +7,13 @@
   
   <title>Employee Self Service Portal | Shivalik Rasayan Limited</title>
 
-  <!-- PWA Install के लिए ज़रूरी टैग -->
+  <!-- PWA Install Tags -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#020617">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SRL ESS">
   <link rel="apple-touch-icon" href="icon-192.png">
 
   <style>
@@ -40,6 +42,45 @@
       border: none;
       display: block;
     }
+
+    /* Custom Floating Install Button */
+    #installBanner {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      align-items: center;
+      gap: 12px;
+      z-index: 9999;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #installBtn {
+      background-color: #ffffff;
+      color: #1d4ed8;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #closeBanner {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -54,15 +95,51 @@
     </iframe>
   </div>
 
-  <!-- Service Worker Register करने का कोड -->
+  <!-- Install App Prompt -->
+  <div id="installBanner">
+    <span>SRL ESS Portal</span>
+    <button id="installBtn">Install App</button>
+    <button id="closeBanner" aria-label="Close">&times;</button>
+  </div>
+
   <script>
+    // 1. Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-          .then(reg => console.log('SW registered'))
-          .catch(err => console.log('SW registration failed', err));
+          .then(() => console.log('Service Worker Registered'))
+          .catch((err) => console.log('Service Worker Failed:', err));
       });
     }
+
+    // 2. Custom Install Button Logic
+    let deferredPrompt;
+    const installBanner = document.getElementById('installBanner');
+    const installBtn = document.getElementById('installBtn');
+    const closeBanner = document.getElementById('closeBanner');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      installBanner.style.display = 'none';
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    });
+
+    closeBanner.addEventListener('click', () => {
+      installBanner.style.display = 'none';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBanner.style.display = 'none';
+      deferredPrompt = null;
+    });
   </script>
 
 </body>
