@@ -7,6 +7,13 @@
   
   <title>Employee Self Service Portal | Shivalik Rasayan Limited</title>
 
+  <!-- PWA Install के लिए ज़रूरी टैग -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#020617">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
   <style>
     * {
       margin: 0;
@@ -46,6 +53,17 @@
       sandbox="allow-scripts allow-forms allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-modals">
     </iframe>
   </div>
+
+  <!-- Service Worker Register करने का कोड -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW registered'))
+          .catch(err => console.log('SW registration failed', err));
+      });
+    }
+  </script>
 
 </body>
 </html>
