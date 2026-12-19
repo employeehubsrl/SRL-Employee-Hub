@@ -1,4 +1,4 @@
-const CACHE_NAME = 'srl-ess-shell-v1';
+const CACHE_NAME = 'srl-ess-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -29,7 +29,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
 
-  // Only handle same-origin static shell requests; never cache cross-origin portal responses
   if (req.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
