@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -32,18 +32,24 @@
       background-color: #020617;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-text-size-adjust: 100%;
+      touch-action: pan-x pan-y;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
     .portal-container {
       width: 100%;
       height: 100%;
       overflow: hidden;
       position: relative;
+      touch-action: pan-x pan-y;
     }
     iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
+      touch-action: pan-x pan-y;
     }
 
     /* Android / Desktop Install Banner */
@@ -256,7 +262,6 @@
           'Please wait, adding icon to your Home Screen.',
           true
         );
-        // Safety auto-hide if phone browser finishes silently without firing appinstalled
         installFallbackTimer = setTimeout(() => {
           hideInstallOverlay();
         }, 12000);
@@ -300,6 +305,26 @@
         sessionStorage.setItem('iosInstallDismissed', '1');
       } catch (e) {}
     });
+
+    // 5. Block pinch-zoom / magnifying glass & double-tap zoom on wrapper
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+      document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+    });
+
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300 && e.touches.length === 0) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
   </script>
 
 </body>
